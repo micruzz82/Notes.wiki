@@ -53,3 +53,30 @@ ansible --list-hosts webserver[0] is first item in webservers
 ansible --list-hosts \!control display all except control servers
 
 more info ansible/intro_patterns
+
+ping all hosts
+
+ansible -m ping all [-m is using the module ping]
+
+ansible -m command -a "hostname" all
+
+module index more info
+
+create directory playbooks
+create new file hostname.yml
+
+start with ---
+
+indent 2 and start code
+
+---
+  - hosts: all
+    tasks:
+      - command: hostname
+
+command is the module
+
+to run the playbook
+
+ansible-playbook playbooks/hostname.yml
+
