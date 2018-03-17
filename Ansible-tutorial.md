@@ -23,18 +23,33 @@ control
 
 save file
 
+Because control host is local no need to run ssh for ansible.
+
+issue > control ansible_connection=local
+
 Inside Ansible directory > ansible -i dev --list-hosts all
 
 You will see above list
 
 To avoid keeping on using -i need to create an ansible.cfg file in local directory
 
-Because control host is local no need to run ssh for ansible.
+[defaults]
+inventory = ./dev
 
-issue > control ansible_connection=local
+ansible --list-hosts all
 
+ansible --list-hosts "*"
 
+ansible --list-hosts webserver
 
+ansible --list-hosts db01
 
+ansible --list-hosts "app0*"
 
+ansible --list-hosts webserver:control or ansible --list-hosts webserver,control
 
+ansible --list-hosts webserver[0] is first item in webservers
+
+ansible --list-hosts \!control display all except control servers
+
+more info ansible/intro_patterns
