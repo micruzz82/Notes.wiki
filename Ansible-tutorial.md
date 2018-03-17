@@ -72,7 +72,8 @@ indent 2 and start code
 ---
   - hosts: all
     tasks:
-      - command: hostname
+      - name: Get server hostname
+        command: hostname
 
 command is the module
 
