@@ -115,6 +115,12 @@ demo -
 >>>>- requirements.txt                                                   
 >> - demo.conf
 
+\- name: copy demp app source  
+   copy: src=demo/app/ dest=/var/www/demo mode=0755  
+   notify: restart apache2
+
+\- name: setup python virtualenv
+pip: requirements=/var/www/demo/requirements.txt
 
 
 
