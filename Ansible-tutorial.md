@@ -81,3 +81,18 @@ to run the playbook
 
 ansible-playbook playbooks/hostname.yml
 
+handlers are like tasks except they are triggered actions. they are called on by notify only if there is a change in the state.
+
+  - name: ensure apache2 started
+    service: name=apache2 state=started enabled=yes
+
+  - name: ensure mod_wsgi enabled
+    apache2_module: state=present name=wsgi
+    notify: restart apache2
+
+handlers:
+  - name: restart apache2
+    service: name=apache2 state=restarted
+
+
+
