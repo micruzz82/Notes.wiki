@@ -123,8 +123,12 @@ demo -
 pip: requirements=/var/www/demo/requirements.txt virtualenv=/var/www/demo/.venv  
 notify: restart apache2
 
+\- name: de-activate default apache site  
+  file: path=/etc/apache2/sites-enabled/000-deafult.conf state=absent
 
-
+\- name: activate demo apache site  
+ file: src=/etc/apache2/sites-available/demo.conf dest=/etc/apache2/sites-enabled/demo.conf state=link  
+notify; restart apache2  
 
 
 
