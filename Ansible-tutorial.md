@@ -119,8 +119,11 @@ demo -
    copy: src=demo/app/ dest=/var/www/demo mode=0755  
    notify: restart apache2
 
-\- name: setup python virtualenv
-pip: requirements=/var/www/demo/requirements.txt
+\- name: setup python virtualenv  
+pip: requirements=/var/www/demo/requirements.txt virtualenv=/var/www/demo/.venv  
+notify: restart apache2
+
+
 
 
 
