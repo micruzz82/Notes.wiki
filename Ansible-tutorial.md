@@ -69,7 +69,7 @@ start with ---
 
 indent 2 and start code
 
----
+\---
   - hosts: all
     tasks:
       - name: Get server hostname
