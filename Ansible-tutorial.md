@@ -34,7 +34,7 @@ You will see above list
 To avoid keeping on using -i need to create an ansible.cfg file in local directory
 
 [defaults]
-inventory = ./dev
+\inventory = ./dev
 
 ansible --list-hosts all
 
