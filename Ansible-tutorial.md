@@ -221,3 +221,13 @@ same with files.
 move any service states to the end of the files
 
 
+site.yml  
+
+\---
+- include: control.yml  
+- include: database.yml  
+- include: webserver.yml  
+- include: loadbalancer.yml  
+
+
+
