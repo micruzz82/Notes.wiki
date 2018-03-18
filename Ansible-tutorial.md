@@ -172,6 +172,25 @@ wait_for: port=80 state=started
 wait_for: port=80  
 
 
+uri module  
+
+hosts: control
+tasks:
+name: verify connectivity
+uri: url:http://{{item}} return_content=yes  
+with_items: groups.loadbalancer  
+register: lb_index
+
+register location to save content and created new variable lb_index
+
+- fail: msg="Index failed to return content"
+  when:"'Hello, from sunny' not in items.content"
+  with_items: "{{lb_index.results }}"
+
+- fail: msg="Index failed to return content"
+  when:"'Hello, from sunny {{item.item}}' not in items.content"
+  with_items: "{{lb_index.results }}"
+
 
 
 
