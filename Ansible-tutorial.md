@@ -131,4 +131,30 @@ notify: restart apache2
 notify; restart apache2  
 
 
+templates  
+in the ansible directory, create a new folder  
+nginx.conf.j2  
+upstream demo{  
+{% for server in groups.webserver %}  
+  server {{ server }};
+}
+
+server {  
+    listen 80;  
+
+location / {  
+proxy_pass http://demo;  
+}  
+}  
+
+\- name: configure nginx site  
+template: src=templates/nginx.conf.j2 dest=/etc/nginx/sites-available/demo mode=0644  
+notify: restart nginx  
+
+handlers:  
+\-name: restart nginx  
+ service: name=nginx state=restarted  
+
+
+
 
