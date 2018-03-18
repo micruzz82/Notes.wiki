@@ -155,6 +155,25 @@ handlers:
 \-name: restart nginx  
  service: name=nginx state=restarted  
 
+\- name: ensure mysql listening on all ports  
+   lineinfile: dest=/etc/mysql/my.cnf regexp=^bind-address  
+               line="bind-address = 0.0.0.0"  
+ notify: restart mysql
+
+mysql_db module  
+mysql_user module  
+wait_for module  
+
+command: service nginx status  
+wait_for: port=80 timeout=1  
+wait_for: port=80 state=drained 
+wait_for: port=80 state=stopped  
+wait_for: port=80 state=started  
+wait_for: port=80  
+
+
+
+
 
 
 
