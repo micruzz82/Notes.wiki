@@ -105,6 +105,16 @@ tasks:
       \- python-pip  
       \- python-virtualenv  
 
+copy files remotely
+
+in the ansible directory, create a new folder structure as  
+demo -  
+>> - app -  
+>>>>- demo.py  
+>>>>- demo.wsgi  
+>>>>- requirements.txt                                                   
+>> - demo.conf
+
 
 
 
