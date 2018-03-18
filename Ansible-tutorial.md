@@ -6,19 +6,19 @@ work/ansible
 
 create dev file inside
 
-[webserver]
-web01
+[webserver]  
+web01  
 web02
 
-[appserver]
-app01
+[appserver]  
+app01  
 app02
 
-[dbserver]
-db01
+[dbserver]  
+db01  
 db02
 
-[control]
+[control]  
 control
 
 save file
@@ -33,8 +33,8 @@ You will see above list
 
 To avoid keeping on using -i need to create an ansible.cfg file in local directory
 
-[defaults]
-\inventory = ./dev
+[defaults]  
+inventory = ./dev
 
 ansible --list-hosts all
 
@@ -69,11 +69,11 @@ start with ---
 
 indent 2 and start code
 
-\---
-  - hosts: all
-    tasks:
-      - name: Get server hostname
-        command: hostname
+\---  
+  \- hosts: all  
+    tasks:  
+      \- name: Get server hostname  
+        command: hostname  
 
 command is the module
 
@@ -83,27 +83,27 @@ ansible-playbook playbooks/hostname.yml
 
 handlers are like tasks except they are triggered actions. they are called on by notify only if there is a change in the state.
 
-  - name: ensure apache2 started
-    service: name=apache2 state=started enabled=yes
+  \- name: ensure apache2 started  
+    service: name=apache2 state=started enabled=yes  
 
-  - name: ensure mod_wsgi enabled
-    apache2_module: state=present name=wsgi
-    notify: restart apache2
+  \- name: ensure mod_wsgi enabled  
+    apache2_module: state=present name=wsgi  
+    notify: restart apache2  
 
-handlers:
-  - name: restart apache2
-    service: name=apache2 state=restarted
+handlers:  
+  \- name: restart apache2  
+    service: name=apache2 state=restarted  
 
 using items to look through objects.
 
-tasks:
-  - name: install web components
-    apt: name={{item}} state=present update_cache=yes
-    with_items:
-      - apache2
-      - libapache2-mod-wsgi
-      - python-pip
-      - python-virtualenv
+tasks:  
+  \- name: install web components  
+    apt: name={{item}} state=present update_cache=yes  
+    with_items:  
+      \- apache2  
+      \- libapache2-mod-wsgi  
+      \- python-pip  
+      \- python-virtualenv  
 
 
 
