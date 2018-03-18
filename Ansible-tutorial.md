@@ -191,8 +191,33 @@ register location to save content and created new variable lb_index
   when:"'Hello, from sunny {{item.item}}' not in items.content"
   with_items: "{{lb_index.results }}"
 
+roles
+
+create new folder roles
+
+to create a base template use ansible galaxy
+
+ansible-galaxy init [folder]
+
+tasks always use main.yml
 
 
+still need to create normal yml file to execute the code under role.
 
+\---
+\- hosts: control  
+   become: true  
+   roles:  
+     \- control [name of folder under roles]
+
+if you have templates like nginx.conf.j2
+
+create a templates folder insides the roles
+
+and in the tasks main.yml, remove any previous location of the template as the template module will recognize it need to look into the templates folder.
+
+same with files.
+
+move any service states to the end of the files
 
 
